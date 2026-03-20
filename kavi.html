@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Quiz App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            padding: 20px;
+        }
+        .quiz-container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .question {
+            margin-bottom: 15px;
+        }
+        .question h3 {
+            font-size: 18px;
+            color: #555;
+        }
+        .options input {
+            margin-right: 10px;
+        }
+        .submit-btn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .submit-btn:hover {
+            background-color: #45a049;
+        }
+        .result {
+            font-size: 18px;
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="quiz-container">
+        <h1>Simple Quiz App</h1>
+        <form id="quizForm">
+            <div class="question">
+                <h3>1. What is the capital of France?</h3>
+                <div class="options">
+                    <input type="radio" name="q1" value="Paris"> Paris
+                    <input type="radio" name="q1" value="London"> London
+                    <input type="radio" name="q1" value="Berlin"> Berlin
+                    <input type="radio" name="q1" value="Madrid"> Madrid
+                </div>
+            </div>
+            <div class="question">
+                <h3>2. What is 2 + 2?</h3>
+                <div class="options">
+                    <input type="radio" name="q2" value="3"> 3
+                    <input type="radio" name="q2" value="4"> 4
+                    <input type="radio" name="q2" value="5"> 5
+                    <input type="radio" name="q2" value="6"> 6
+                </div>
+            </div>
+            <div class="question">
+                <h3>3. Which planet is known as the Red Planet?</h3>
+                <div class="options">
+                    <input type="radio" name="q3" value="Earth"> Earth
+                    <input type="radio" name="q3" value="Mars"> Mars
+                    <input type="radio" name="q3" value="Jupiter"> Jupiter
+                    <input type="radio" name="q3" value="Venus"> Venus
+                </div>
+            </div>
+            <div class="question">
+                <h3>4. Who wrote 'Romeo and Juliet'?</h3>
+                <div class="options">
+                    <input type="radio" name="q4" value="Shakespeare"> Shakespeare
+                    <input type="radio" name="q4" value="Dickens"> Dickens
+                    <input type="radio" name="q4" value="Austen"> Austen
+                    <input type="radio" name="q4" value="Hemingway"> Hemingway
+                </div>
+            </div>
+            <div class="question">
+                <h3>5. What is the largest ocean on Earth?</h3>
+                <div class="options">
+                    <input type="radio" name="q5" value="Atlantic"> Atlantic
+                    <input type="radio" name="q5" value="Indian"> Indian
+                    <input type="radio" name="q5" value="Arctic"> Arctic
+                    <input type="radio" name="q5" value="Pacific"> Pacific
+                </div>
+            </div>
+            <button type="button" class="submit-btn" onclick="calculateScore()">Submit</button>
+        </form>
+
+        <div id="result" class="result"></div>
+    </div>
+
+    <script>
+        function calculateScore() {
+            var score = 0;
+            var totalQuestions = 5;
+
+            // Correct answers
+            var answers = {
+                q1: "Paris",
+                q2: "4",
+                q3: "Mars",
+                q4: "Shakespeare",
+                q5: "Pacific"
+            };
+
+            // Loop through all questions and check the selected answer
+            for (var i = 1; i <= totalQuestions; i++) {
+                var question = document.querySelector('input[name="q' + i + '"]:checked');
+                if (question && question.value === answers['q' + i]) {
+                    score++;
+                }
+            }
+
+            // Display result
+            var resultMessage = "You scored " + score + " out of " + totalQuestions;
+            document.getElementById("result").innerText = resultMessage;
+        }
+    </script>
+
+</body>
+</html>
